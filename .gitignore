@@ -1,0 +1,12 @@
+.env
+.env.local
+.env.production
+.env.production.setup.*
+deploy/mysql-ca/*.pem
+server/.env
+server/data/
+server/bin/
+logs/
+artifacts/
+miniprogram/project.private.config.json
+.DS_Store

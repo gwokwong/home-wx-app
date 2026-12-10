@@ -1,0 +1,37 @@
+# 生产环境：只启动应用，MySQL 使用你已有的京东云实例。
+# 请通过 scripts/deploy.sh 调用，避免误用本地开发的 compose.yaml。
+name: family-handover-prod
+services:
+  api:
+    build:
+      context: ./server
+      args:
+        GOPROXY: ${FH_GO_PROXY:-https://goproxy.cn,direct}
+    image: family-handover-api:local
+    env_file: .env.production
+    environment:
+      FH_ENV: prod
+      FH_DEMO_MODE: 'false'
+      FH_HTTP_ADDR: ':8080'
+      FH_UPLOAD_DIR: /data/uploads
+    ports:
+      - '127.0.0.1:${FH_LOCAL_PORT:-18080}:8080'
+    volumes:
+      - uploads:/data/uploads
+      # 若京东云 SSL 需要专用 CA，将 PEM 文件放进 deploy/mysql-ca。
+      - ./deploy/mysql-ca:/run/mysql:ro
+    healthcheck:
+      test: [CMD, wget, -q, -T, '5', -O, /dev/null, 'http://127.0.0.1:8080/healthz']
+      interval: 10s
+      timeout: 6s
+      start_period: 15s
+      retries: 6
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+volumes:
+  uploads:
+    name: family-handover-prod-uploads

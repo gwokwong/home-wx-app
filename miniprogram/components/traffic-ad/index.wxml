@@ -1,0 +1,4 @@
+<view wx:if="{{enabled}}" class="{{loaded?'traffic-ad':''}}" hidden="{{failed||closed}}">
+  <view wx:if="{{loaded}}" class="ad-label">广告</view>
+  <ad unit-id="{{unitId}}" ad-type="banner" bind:load="loaded" bind:error="failed" bind:close="closed" />
+</view>

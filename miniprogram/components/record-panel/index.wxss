@@ -1,0 +1,1 @@
+:host{display:block}.record-types{display:grid;grid-template-columns:repeat(3,1fr);gap:16rpx}.record-types .chip{text-align:center;padding:18rpx 10rpx}.record-types .symbol{display:block;font-size:32rpx;margin-bottom:10rpx}

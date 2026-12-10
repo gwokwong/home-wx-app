@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "共育 · 我的",
+  "usingComponents": {
+    "traffic-ad": "/components/traffic-ad/index"
+  }
+}

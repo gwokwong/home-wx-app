@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "照护时间轴",
+  "usingComponents": {
+    "record-panel": "/components/record-panel/index",
+    "traffic-ad": "/components/traffic-ad/index"
+  }
+}

@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+      MYSQL_DATABASE: family_handover
+      MYSQL_USER: family
+      MYSQL_PASSWORD: ${FH_MYSQL_PASSWORD:?Set FH_MYSQL_PASSWORD in .env}
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: [CMD-SHELL, 'mysqladmin ping -h 127.0.0.1 --silent']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  api:
+    build: ./server
+    env_file: .env
+    environment:
+      FH_MYSQL_HOST: mysql
+      FH_MYSQL_PORT: '3306'
+      FH_MYSQL_USER: family
+      FH_MYSQL_NAME: family_handover
+      FH_HTTP_ADDR: ':8080'
+      FH_UPLOAD_DIR: /data/uploads
+    ports:
+      - '127.0.0.1:${FH_LOCAL_PORT:-18080}:8080'
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  mysql_data:
+  uploads:

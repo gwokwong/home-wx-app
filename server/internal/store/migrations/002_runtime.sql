@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS web_codes (
+ code VARCHAR(16) PRIMARY KEY,
+ openid VARCHAR(64) NOT NULL,
+ expire_at BIGINT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS api_responses (
+ request_id VARCHAR(64) PRIMARY KEY,
+ actor VARCHAR(64) NOT NULL,
+ action VARCHAR(255) NOT NULL,
+ fingerprint VARCHAR(64) NOT NULL,
+ response JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

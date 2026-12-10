@@ -1,0 +1,1 @@
+{"desc":"家庭私密内容不参与搜索索引","rules":[{"action":"disallow","page":"*"}]}
